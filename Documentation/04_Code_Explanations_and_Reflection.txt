@@ -1,0 +1,44 @@
+STUDENT ORGANIZER CODE UNDERSTANDING
+
+These explanations are study notes. Review the actual Swift files and practice explaining the logic in your own words.
+
+CORE DATA STACK
+CoreDataStack.shared gives the screens one shared persistent container and main view context. New objects first exist as changes in that context. save() writes pending changes to the persistent store. The provided save helper prints save errors; it does not display a user-facing failure alert or roll back automatically.
+
+SUBJECT FILTERING
+TasksViewController uses NSPredicate(format: "subject == %@", subject). That asks Core Data for tasks related to the selected Subject object. Without this predicate, the fetch could return tasks from other subjects. NotesViewController uses the same idea for notes.
+
+SORTING AND REFRESH
+Subjects sort by name. Tasks sort by isDone, then dueDate: unfinished tasks come before completed tasks. Notes sort newest first. viewWillAppear reloads lists when returning from forms, so saved changes become visible.
+
+MANUAL SEGUES AND DATA PASSING
+performSegue(withIdentifier:sender:) starts a specific storyboard transition. prepare(for:sender:) sets properties on its destination before that screen appears. A tapped Subject becomes TasksViewController.subject. A tapped TaskItem becomes TaskFormViewController.taskToEdit. The Add button passes nil, so the form creates a new task instead of editing an existing one.
+
+VALIDATION
+The code handles optional text and trims whitespace. Empty subject input is ignored. Empty task title or note text displays an alert. guard exits before invalid objects are created in those form actions.
+
+PHOTOS
+PHPickerViewController returns a selected item provider. The code loads a UIImage, resizes it so the longest side is at most 1024, and updates the interface on the main queue. When Save is tapped, jpegData(compressionQuality: 0.8) produces bytes stored in Note.photoData. A nil selectedImage leaves photoData nil. External storage is a model option that allows Core Data to keep larger binary data outside the main store file; it is not a separate cloud upload.
+
+COLLECTION VIEW
+The custom NoteCell displays an image or text icon plus note text. Cells are reused, so prepareForReuse clears the old image. The width calculation divides the available width into two columns after subtracting the three 12-point gaps (left, middle, right). The storyboard must use Flow Layout with estimated sizing disabled so the supplied sizing delegate controls the cell sizes.
+
+DELETION
+Deleting a subject uses the model's Cascade rules to delete related tasks and notes. Deleting a task does not delete the parent subject because the reverse relationship uses Nullify. Deleting a note from its detail screen first presents a confirmation alert.
+
+DEFENSE PRACTICE
+1. Where is the selected subject assigned before Tasks opens?
+2. Which predicate prevents subjects from sharing one unfiltered task list?
+3. What makes a form add versus edit?
+4. What would happen if the model/container names differed?
+5. Why must UI updates after photo loading run on the main queue?
+6. Why does a photo note survive closing the app?
+7. Which delete rule removes a subject's related records?
+8. Why must the collection cell's class and reuse identifier both be correct?
+9. What evidence proves persistence rather than merely displaying existing in-memory data?
+
+FOUR SENTENCE REFLECTION DRAFT
+
+Core Data uses managed objects, a context, and a persistent store to save related Subject, TaskItem, and Note records locally. Compared with [the specific storage method I used in MAD1], it represents entity relationships and fetch queries directly instead of [the storage operations I wrote in that activity]. In this project, performSegue(withIdentifier:sender:) opens a storyboard destination, and prepare(for:sender:) assigns the selected object to that destination's property. In the Android Intent pattern, putExtra() packages a value such as an identifier or string, and getStringExtra() retrieves a string in the destination Activity, so both approaches pass information between screens using different APIs and lifecycle points.
+
+Replace the bracketed parts with your actual MAD1 experience. Do not state that you tested the app unless you have done so. After running it, revise the reflection to include your own observation while keeping the required 3-5 sentences.

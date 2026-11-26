@@ -1,0 +1,64 @@
+STUDENT ORGANIZER OBSERVED TEST RESULTS
+
+All tests start NOT RUN. Fill in actual results on a Mac/device. A review of code is not a passing execution test.
+
+Environment and date: [fill in]
+
+01 Add a subject. Expected: list sorted by name.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+02 Save an empty subject name. Expected: no insertion and no crash.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+03 Save an empty task title. Expected: title-required alert.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+04 Add a task with due date and High priority. Expected: row shows date and High.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+05 Swipe task right, then right again. Expected: completed checkmark, moves to completed section of ordering; Undo restores incomplete state.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+06 Edit a task title and save. Expected: updated title in list.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+07 Swipe task left to delete. Expected: task removed.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+08 Save a text-only note. Expected: grid cell with text icon.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+09 Save a photo note. Expected: photo in grid and full-size detail.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+10 Delete a note from detail. Expected: confirmation first, then removal after confirming. Also check Cancel leaves it intact.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+11 Stop and rerun the app. Expected: subjects, tasks, notes and saved photo persist.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+12 Delete a subject containing tasks and notes. Expected: its tasks/notes are cascade-deleted and another subject's records remain. Use disposable sample data; inspect the Core Data store if needed to verify absence of orphaned records, since a hidden list alone does not prove deletion.
+Status: NOT RUN | Actual: [ ] | Evidence: [ ]
+
+Additional handout checks
+[ ] Empty note produces validation alert
+[ ] Canceling photo picker does not crash
+[ ] Pending subject count refreshes after changing tasks
+[ ] Task Form and Notes grid fit smallest simulator
+[ ] Task Form and Notes grid fit largest simulator
+[ ] Build completed; actual warnings/errors recorded
+[ ] iPhone test completed, or instructor-approved alternative recorded
+[ ] Before/after reopening evidence captured
+
+SUGGESTED DEMO DATA TO ENTER MANUALLY
+
+Subjects: Mobile Application Development 2; Web Systems.
+Under Mobile Application Development 2 add:
+  Finish Student Organizer | High | incomplete | choose a future due date
+  Review Core Data | Medium | incomplete | choose another due date
+  Read UIKit notes | Low | completed | choose a due date
+Under the same subject add two notes:
+  Core Data relationships and cascade rules | attach a suitable real photo
+  Manual segues pass the selected subject to the next screen | text only
+
+These are suggested inputs, not seeded data and not proof of execution. Run deletion tests on temporary records, then restore the required demo data before final screenshots.

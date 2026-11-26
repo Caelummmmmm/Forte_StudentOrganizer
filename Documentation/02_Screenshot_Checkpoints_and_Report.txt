@@ -1,0 +1,124 @@
+STUDENT ORGANIZER DOCUMENTATION WORKSHEET
+
+Name / Group: [fill in]
+Members and roles: [fill in, if applicable]
+Section: [fill in]
+Professor: [fill in]
+Date: [fill in]
+Mac and Xcode used: [fill in after use]
+iPhone / iOS used: [fill in after use]
+Approved alternative, if any: [exact approval, date, and evidence]
+Repository URL: [fill in]
+Full AI conversation share URL: [fill in]
+
+Use this to collect evidence, then transfer it to the official course template. All screenshot slots are empty until you actually capture them. The handout does not require a screenshot at every step.
+
+WHEN TO STOP FOR DOCUMENTATION
+
+REQUIRED AT STEP 9, PART A
+File: A01_CoreData_Graph.png
+Show Xcode's model editor in Graph style, with Subject, TaskItem, Note and their relationship lines visible. A drawn diagram is not a replacement.
+Insert screenshot: [ ]
+Caption: The Core Data model links each subject to its tasks and notes.
+
+OPTIONAL PROGRESS AFTER STEP 19, PART B
+File: B01_Subjects_Progress.png
+Show the real working list after adding subjects. This can help document progress; it does not replace later final evidence if the required data is not present yet.
+Insert screenshot: [ ]
+Observation: [what actually worked]
+
+OPTIONAL PROGRESS AFTER STEP 29, PART C
+Files: C01_Tasks_Progress.png, C02_TaskForm_Progress.png
+Show tasks and form controls. A third screenshot of the empty-title validation alert may help.
+Insert screenshots: [ ]
+Observation: [add/edit/completion/deletion tests actually performed]
+
+OPTIONAL PROGRESS AFTER STEP 36, PART D
+File: D01_EmptyNotesGrid.png
+Show the collection view's empty-state message.
+Insert screenshot: [ ]
+
+OPTIONAL PROGRESS AFTER STEP 41, PART E
+Files: E01_PhotoPreview.png, E02_NotesGrid_Progress.png
+Show a selected photo in the form, then a grid containing a photo note and a text-only note.
+Insert screenshots: [ ]
+
+OPTIONAL PROGRESS AFTER STEP 46, PART F
+Files: F01_NoteDetail_Progress.png, F02_DeleteConfirmation.png
+Show full note detail and the genuine confirmation alert before deletion.
+Insert screenshots: [ ]
+
+REQUIRED AT STEP 49, PART G
+Minimum evidence is a screenshot from each of the smallest and largest available simulator sizes. The step also asks you to check both Task Form and Notes grid on both sizes. Capture four images to make all four checks visible:
+G01_Small_TaskForm.png
+G02_Small_NotesGrid.png
+G03_Large_TaskForm.png
+G04_Large_NotesGrid.png
+Small simulator device and OS: [fill in]
+Large simulator device and OS: [fill in]
+Insert screenshots: [ ]
+Observation: [actual clipping/overlap findings and any storyboard fixes]
+
+CODE DOCUMENTATION AT STEP 50, PART G
+This is a review of meaningful comments and understanding, separate from screenshot evidence. Review the comments already in the supplied code. Record actual build warnings/errors and explain important logic in your own words. A Build Succeeded / Issues screenshot is useful extra evidence but is not separately listed as a required screenshot in Section 6.
+Files reviewed: [fill in]
+Actual build result: [not run / succeeded / failed, details]
+
+REQUIRED FINAL SCREENSHOTS AT STEP 59, PART H
+Capture on an iPhone, or on Simulator only if the instructor has approved that substitution.
+H01_Subjects.png: at least two subjects visible.
+H02_Tasks.png: at least three tasks visible, including one completed.
+H03_TaskForm.png: task form controls visible.
+H04_NotesGrid.png: at least two notes visible, one with a photo.
+H05_NoteDetail.png: note text, date, and full-size photo visible.
+Insert screenshots: [ ]
+
+The handout's Step 59 says each screen, while Section 6 lists the five screens above. Also capture H06_NoteForm.png to cover all six app screens.
+Insert additional Note Form screenshot: [ ]
+
+REQUIRED PERSISTENCE EVIDENCE AT STEP 59
+H07_BeforeClosing.png: show saved, recognizable data.
+Completely close the app, then reopen it. Do not uninstall it.
+H08_AfterReopening.png: show the same screen and data after reopening.
+Insert both screenshots: [ ]
+Data visible in both: [record exact subjects/tasks/notes]
+Observation after reopening: [what actually persisted]
+Also reopen the notes and verify that the photo remains saved; the two screenshots alone may not show every entity type.
+
+REQUIRED XCODE DESTINATION EVIDENCE AT STEP 59
+H09_Xcode_iPhoneDestination.png: show the real physical iPhone's name selected as the run destination in Xcode.
+Insert screenshot: [ ]
+If simulator-only use was approved, record how the instructor asked you to handle this specific deliverable: [fill in]
+
+PROJECT PROGRESS AND GIT
+
+Record actual commit hashes; do not fabricate or backdate progress.
+Part A hash: [ ]  Model and shared helpers
+Part B hash: [ ]  Subjects
+Part C hash: [ ]  Tasks and task form
+Part D hash: [ ]  Notes grid
+Part E hash: [ ]  Photo picker and note form
+Part F hash: [ ]  Note detail and deletion
+Part G hash: [ ]  Completed testing and code documentation
+Part H hash: [ ]  Actual device testing, or explicitly approved alternative
+
+REFLECTION
+
+[Write 3-5 sentences comparing Core Data with the specific Android storage method you used in MAD1, and manual segues / prepare(for:sender:) with Intent extras. Review the draft in 04_Code_Explanations_and_Reflection.txt.]
+
+ASSISTANCE DISCLOSURE
+
+Suggested factual starting point: AI extracted and assembled the instructor-supplied Swift code and prepared a documentation plan. The preparation environment did not run Xcode, Simulator, or an iPhone test.
+Add what you actually verified and changed after using a Mac: [fill in]
+
+FINAL CHECK
+
+[ ] Official documentation template obtained and completed
+[ ] Required genuine screenshots inserted with captions
+[ ] Tests recorded honestly
+[ ] Reflection reviewed in my own words
+[ ] Full AI conversation share link included
+[ ] Repository URL included in LMS Web URL field (or comment if needed)
+[ ] Actual Xcode project ZIP includes hidden .git folder and completed A-H history
+[ ] Both deliverables use required Group_Name_StudentOrganizer naming
+[ ] Submitted before posted deadline

@@ -1,0 +1,152 @@
+REFERENCE ONLY FOR THE INCLUDED PROJECT
+
+The project already contains these screens, classes and connections. Read 00_Mac_Run_and_Documentation.txt first. The sequence below explains how the included implementation corresponds to the handout and can guide a fresh Xcode-template transfer. Do not recreate or duplicate classes in the included project.
+
+STUDENT ORGANIZER BUILD AND WIRING GUIDE
+
+Use the original handout for the full menu-by-menu instructions. This reference keeps the required identifiers, scene connections, and source-file sequence together. All steps below still require execution in Xcode.
+
+PART A  STEPS 1-13
+
+Create a NEW iOS App project named StudentOrganizer, Interface Storyboard, Language Swift, Storage None. Start Git at project creation. Set iPhone portrait and minimum iOS 16.0, or the handout's allowed lower setting for your device (never below 15.0). Run the empty template.
+
+Create StudentOrganizer.xcdatamodeld. The name must exactly match NSPersistentContainer(name: "StudentOrganizer").
+
+Entity Subject
+  name: String, required
+  createdAt: Date, required
+  tasks: to-many TaskItem, inverse subject, Cascade
+  notes: to-many Note, inverse subject, Cascade
+
+Entity TaskItem
+  title: String, required
+  details: String, optional
+  dueDate: Date, required
+  isDone: Boolean, required, default NO
+  priority: Integer 16, required, default 1
+  subject: to-one Subject, inverse tasks, Nullify
+
+Entity Note
+  text: String, required
+  createdAt: Date, required
+  photoData: Binary Data, optional, Allows External Storage enabled
+  subject: to-one Subject, inverse notes, Nullify
+
+The handout does not explicitly specify whether the relationships are optional. Configure the stated destinations, inverses, cardinalities, and delete rules; retain default optionality unless your instructor directs otherwise.
+
+For all entities use Codegen Class Definition and Module Current Product Module. Do not also create manual Subject, TaskItem, or Note classes. Build once to generate them.
+Step 11: create CoreDataStack.swift from OriginalCode.
+Step 12: create Helpers.swift from OriginalCode.
+DOCUMENTATION NOW: Step 9, save the real model Graph screenshot.
+Commit Step 13: Part A: project setup and Core Data model
+
+PART B  STEPS 14-20
+
+Delete the template View Controller scene and unused ViewController.swift. Add a Table View Controller and embed it in a Navigation Controller. The Navigation Controller must be the initial controller.
+Create SubjectsViewController.swift from OriginalCode and assign that class to the table scene.
+Prototype cell: Subtitle, reuse identifier SubjectCell.
+Right bar item: Add, action addSubjectTapped:.
+Test adding, deleting, and persistence before continuing.
+DOCUMENTATION NOW: Step 19, optional progress shot of the working subject list.
+Commit Step 20: Part B: navigation controller and subjects list
+
+PART C  STEPS 21-30
+
+Add Tasks table scene, class TasksViewController, using OriginalCode.
+Prototype cell: Subtitle, identifier TaskCell.
+Step 23: add Insertions/Step23_SubjectsNavigation.swift.txt before the final class brace in SubjectsViewController.
+Add Task Form ordinary View Controller, class TaskFormViewController, using OriginalCode.
+
+Task Form vertical stack: safe-area top/leading/trailing 20, spacing 12, alignment Fill, distribution Fill. Arrange:
+  Title label, title text field
+  Details (optional) label, details text field
+  Due Date label, date picker (Date and Time, Compact)
+  Priority label, segmented control (Low / Medium / High; Medium selected)
+  Horizontal stack: Completed label and switch, initially off
+
+Outlets from TaskFormViewController to controls:
+  titleTextField -> title input
+  detailsTextField -> details input
+  dueDatePicker -> date picker
+  prioritySegmentedControl -> segmented control
+  completedSwitch -> completed switch
+Save bar item action -> saveTapped:
+
+Tasks right bar items:
+  Add -> addTaskTapped:
+  Notes -> notesTapped:
+Keep both on the right so the navigation controller's Back button remains available.
+DOCUMENTATION NOW: Step 29, optional task list, task form, and validation progress shots.
+Commit Step 30: Part C: tasks list and task form
+
+PART D  STEPS 31-37
+
+Add an ordinary View Controller, class NotesViewController, using OriginalCode. Add a Collection View pinned to all safe-area edges at 0. Use Flow Layout, Estimate Size None.
+Create NoteCell.swift from OriginalCode.
+Collection prototype cell: custom class NoteCell, reuse identifier NoteCell.
+Image inside cell: top/leading/trailing 0 to Content View, aspect ratio 1:1, Aspect Fill, Clip to Bounds.
+Label below image: top 4, leading/trailing 8, bottom 4, Footnote font, 2 lines.
+NotesViewController.collectionView -> collection view.
+NoteCell.photoImageView -> cell image; NoteCell.noteLabel -> cell label.
+Notes Add bar item -> addNoteTapped:.
+Step 35: insert Step35_TasksToNotes.swift.txt above default: in TasksViewController.prepare(for:sender:).
+DOCUMENTATION NOW: Step 36, optional empty grid screenshot.
+Commit Step 37: Part D: notes grid with UICollectionView
+
+PART E  STEPS 38-42
+
+Add ordinary View Controller, class NoteFormViewController, using OriginalCode.
+Vertical stack: safe-area top/leading/trailing 20, spacing 12.
+Arrange Note label, Text View (height 150, default text cleared), Photo (optional) label, Image View (height 200, Aspect Fit), Choose Photo button (Filled).
+Outlets: noteTextView -> text view; photoImageView -> preview image.
+Button action: choosePhotoTapped:.
+Save bar item action: saveTapped:.
+Step 40: insert Step40_NotesNavigation.swift.txt before the final class brace of NotesViewController.
+DOCUMENTATION NOW: Step 41, optional chosen-photo preview and populated-grid screenshots.
+Commit Step 42: Part E: note form with photo picker
+
+PART F  STEPS 43-47
+
+Add ordinary View Controller, class NoteDetailViewController, using OriginalCode.
+Vertical stack: safe-area top/leading/trailing 20, spacing 12, alignment Fill.
+Arrange Image View (height 300, Aspect Fit), date label (Footnote, Secondary Label), note label (0 lines), Delete Note button (Plain, red).
+Outlets: photoImageView -> image, dateLabel -> date, noteLabel -> note text.
+Button action: deleteTapped:.
+Step 45: insert Step45_NotesToDetail.swift.txt above default: in NotesViewController.prepare(for:sender:).
+DOCUMENTATION NOW: Step 46, optional detail and delete-confirmation screenshots.
+Commit Step 47: Part F: note detail and delete
+
+ALL FIVE MANUAL SHOW SEGUES
+
+Draw from the yellow scene controller icon, not a table or collection cell.
+Identifier             From                  To
+ShowTasksSegue         Subjects              Tasks
+ShowTaskFormSegue      Tasks                 Task Form
+ShowNotesSegue         Tasks                 Notes
+ShowNoteFormSegue      Notes                 Note Form
+ShowNoteDetailSegue    Notes                 Note Detail
+
+Use the exact capitalization above. Assign all custom classes in Identity Inspector with the current app module. Check every outlet/action in Connections Inspector. An old outlet connection can cause a launch crash; a missing outlet can cause a nil crash when the view loads.
+
+PART G  STEPS 48-51
+
+Execute the 12 tests in 03_Test_Checklist.txt and record actual results. Test Task Form and Notes grid on both the smallest and largest available iPhone simulators. Fix clipping and overlap in storyboard constraints while preserving the supplied Swift code.
+DOCUMENTATION NOW: Step 49, capture the two device sizes. Four images (both screens on both sizes) are a useful way to demonstrate the checks fully.
+Step 50: review the supplied comments and document the logic. This pack keeps code comments unchanged as requested. Use 04_Code_Explanations_and_Reflection.txt for separate explanations. If the instructor requires additional inline comments, clarify how to satisfy that while preserving the given source.
+Build and inspect the Issues navigator; record actual errors/warnings rather than assuming none exist. Any source correction required by Xcode should be identified and discussed before changing the supplied code.
+Commit Step 51 only after actual testing: Part G: testing and documentation
+
+PART H  STEPS 52-62
+
+On the Mac, follow the handout to sign into Xcode, choose your Personal Team, set a unique bundle identifier, connect/trust your iPhone, enable Developer Mode, and run the app. Do not share your account password in documentation.
+Prepare at least two subjects, three tasks including one completed, and two notes including one photo note. Keep three tasks under one subject so that a single Tasks-list screenshot clearly meets the requirement.
+DOCUMENTATION NOW: Step 59, capture final screens, before/after closing and reopening, and Xcode with the physical iPhone selected.
+If an alternative is approved, record the exact scope of approval. Simulator approval does not produce a real iPhone run-destination screenshot.
+Commit Step 62 only after the physical test succeeds: Part H: tested on a physical iPhone
+If a simulator alternative is approved, use a truthful commit message and record the approved substitution in the report.
+
+FINAL PACKAGING
+
+Fill the instructor's documentation template. The working report here is not the missing official template. Include the reflection, screenshot captions, repository URL, and full AI conversation share link requested by the handout.
+Zip the actual complete project directory, including hidden .git history with real commits for each completed Part. Do not submit this preparation pack as the finished project ZIP.
+Use the required base name Group_Name_StudentOrganizer for the project ZIP and documentation, replacing Group_Name with the instructed name.

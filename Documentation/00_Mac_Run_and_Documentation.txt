@@ -1,0 +1,49 @@
+OPENING THE PREPARED STUDENT ORGANIZER PROJECT
+
+1. Extract the entire ZIP on a Mac, preserving the hidden .git directory. Open StudentOrganizer.xcodeproj. The source files, six storyboard screens, navigation controller, five manual Show segues, all outlets/actions, model, and launch configuration are already included. Do not paste the preparation pack's classes into this project again.
+
+2. Select the StudentOrganizer scheme and an installed iPhone simulator. Use Product > Build, then Run. Xcode should generate Subject, TaskItem, and Note from the model's Class Definition setting. Do not generate duplicate classes manually. No third-party dependencies or package installation are required.
+
+3. Record the actual build result. This project was prepared on Windows and has not been compiled by Apple's tools. If Xcode reports a failure, preserve the exact message. The supplied nine Swift files were not altered except for the four required insertions. Any necessary correction to that supplied code should be identified before editing it.
+
+4. Run the full test checklist, enter your own sample data, and capture the evidence below. There is deliberately no fake screenshot, automatic test-passed result, or simulated iPhone installation in this pack.
+
+DOCUMENTATION NOW  AFTER FIRST SUCCESSFUL BUILD
+Open the Core Data model in Xcode's Graph editor and capture Subject, TaskItem, and Note with their relationship lines. This is the handout's Step 9 evidence. Since this pack already contains the full implementation, collect this before the functional tests; it is not evidence that you personally constructed the model at an earlier time.
+
+DOCUMENTATION NOW  DURING SIMULATOR TESTING
+Run the Task Form and Notes grid on both the smallest and largest installed iPhone simulators. Capture each screen on each size, giving four clear images. Record exact device names and simulator OS versions. These are Step 49 captures.
+
+DOCUMENTATION NOW  BEFORE COMPLETING PART G
+Record all 12 actual test results, inspect Build issues, and review the code comments and separate explanations. Commit the results only after completing the tests. The included preparation commits do not claim Part G passed.
+
+5. For a physical iPhone, set your own unique bundle identifier and Personal Team, connect/trust the phone, enable Developer Mode, and Run. Follow the handout for device-specific setup. If you have no iPhone, obtain instructor approval for a simulator alternative; record exactly which deliverables are waived or substituted.
+
+DOCUMENTATION NOW  STEP 59 ON YOUR IPHONE
+Capture Subjects with at least two subjects, Tasks with at least three tasks including one completed, Task Form, Notes grid with at least two notes including a photo, Note Form, and Note Detail. Capture the same saved data before closing and after reopening the app. Capture Xcode showing the actual iPhone as run destination.
+
+6. Make a truthful Part H commit after the physical test succeeds, or document the explicitly approved alternative. Do not commit a message claiming physical testing if it did not occur. The handout requires A-H history; the six included A-F preparation commits do not satisfy the unperformed G/H execution requirements.
+
+7. Obtain the instructor's separate documentation template. Transfer the report, screenshot captions, real results, and 3-5 sentence reflection into it. Fill in your name/group, section, professor, repository URL, and full AI conversation share URL. Rename the final documentation and ZIP using Group_Name_StudentOrganizer as instructed. The ZIP must contain this complete project and its .git history.
+
+TEMPLATE CREATION REQUIREMENT
+The handout explicitly asks for a new Xcode template. This project was assembled outside Xcode. For strict compliance, create a fresh StudentOrganizer project in Xcode using Storyboard, Swift, and Storage None, then transfer these resources into that fresh project. Alternatively, obtain your instructor's acceptance of the prepared project. README.txt records this limitation plainly.
+
+OPTIONAL COMMAND LINE BUILD ON A MAC
+From the project directory, run:
+  bash Tools/build_on_mac.sh
+This checks a generic simulator build and saves a build log. It does not run the app, check UI behavior, prove persistence, or supply screenshot evidence.
+
+SCHEME AND SIGNING
+The placeholder com.example.StudentOrganizer is for local preparation. Replace it with your own identifier before device testing. Signing credentials are intentionally absent. Do not include Apple ID passwords or private signing material in your submission.
+
+GIT IDENTITY AND REPOSITORY URL
+The local preparation author is StudentOrganizer Preparation <preparation@example.invalid>. Set your own identity for your subsequent work:
+  git config user.name "Your Name"
+  git config user.email "Your Email"
+Create and connect your own repository when ready. Do not claim that the included preparation author represents your own manual Xcode work. No remote repository was created here.
+
+SUPPORTING REFERENCES
+Apple Xcode requirements: https://developer.apple.com/xcode/system-requirements
+Apple storyboard connections: https://help.apple.com/xcode/mac/current/en.lproj/devc0cdc8c7a.html
+Apple Core Data code generation: https://developer.apple.com/documentation/coredata/generating-code
