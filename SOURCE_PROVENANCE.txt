@@ -1,0 +1,4 @@
+Instructor supplied files: CoreDataStack, Helpers, SubjectsViewController, TasksViewController, TaskFormViewController, NotesViewController, NoteCell, NoteFormViewController, NoteDetailViewController.
+The final copies exactly match the previous extraction and assembly from the DOCX: source text unchanged apart from LF line endings, terminal blank narrative separators omitted, and supplied insertions at Steps 23, 35, 40, 45.
+Added by this preparation: lifecycle files, Xcode configuration, XML storyboard, XML model, assets, guide/checklist, validation tools.
+No runtime verification or screenshot evidence is claimed. The full AI conversation share link is required by the handout and remains for the student to provide.
